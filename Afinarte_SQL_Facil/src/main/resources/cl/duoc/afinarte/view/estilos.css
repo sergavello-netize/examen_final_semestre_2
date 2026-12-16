@@ -1,0 +1,34 @@
+/* CSS propio de JavaFX. La lógica de Java no depende de estos estilos. */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+    -fx-base: #ffffff;
+    -fx-accent: #28577a;
+}
+.cabecera { -fx-background-color: #e5edf4; -fx-padding: 15px; -fx-background-radius: 8px; }
+.titulo { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #20384b; }
+.subtitulo { -fx-font-size: 14px; -fx-text-fill: #334d61; }
+.nota { -fx-font-size: 11px; -fx-text-fill: #4f6070; }
+.seccion { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #20384b; }
+.button { -fx-padding: 7px 14px; -fx-background-radius: 5px; -fx-cursor: hand; }
+.primario { -fx-background-color: #28577a; -fx-text-fill: white; -fx-font-weight: bold; }
+.primario:hover { -fx-background-color: #1c415e; }
+.peligro { -fx-text-fill: #8c3030; }
+.mensaje, .indicadores { -fx-background-color: #e5edf4; -fx-padding: 10px; -fx-background-radius: 5px; }
+.indicadores .label { -fx-font-weight: bold; }
+.error { -fx-text-fill: #a12525; -fx-font-weight: bold; }
+.table-view { -fx-background-color: white; -fx-border-color: #ccd5dd; }
+/* I2: color por estado; se conserva el contraste al seleccionar. */
+.table-row-cell.estado-registrado { -fx-background-color: #edf3fc; }
+.table-row-cell.estado-en_proceso { -fx-background-color: #fff0d8; }
+.table-row-cell.estado-listo { -fx-background-color: #e0f4e5; }
+.table-row-cell.estado-cerrado { -fx-background-color: #e5e6e9; }
+.table-row-cell:filled:selected { -fx-background-color: #28577a; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: white; }
+/* I1: tonalidades de madera y latón, propias de instrumentos musicales. */
+.tema-musical { -fx-background-color: #faf5ed; -fx-accent: #85542c; }
+.tema-musical .cabecera, .tema-musical .mensaje, .tema-musical .indicadores { -fx-background-color: #eee0cb; }
+.tema-musical .titulo, .tema-musical .seccion { -fx-text-fill: #65411f; }
+.tema-musical .primario { -fx-background-color: #85542c; }
+.tema-musical .primario:hover { -fx-background-color: #684122; }

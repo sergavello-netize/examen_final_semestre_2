@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="cl.duoc.afinarte.controller.PrincipalController" spacing="14" prefWidth="1060" prefHeight="650" styleClass="pantalla">
+    <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+    <VBox spacing="4" styleClass="cabecera">
+        <Label text="AFINARTE" styleClass="titulo"/>
+        <Label text="Taller de instrumentos musicales · Gestión de reparaciones" styleClass="subtitulo"/>
+        <Label fx:id="lblVariante" styleClass="nota"/>
+    </VBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Buscar:"/>
+        <TextField fx:id="txtBuscar" promptText="Código MUS o nombre del propietario" HBox.hgrow="ALWAYS"/>
+        <HBox fx:id="cajaFiltro" alignment="CENTER_LEFT" spacing="8">
+            <Label text="Tipo:"/>
+            <ComboBox fx:id="cmbFiltro" prefWidth="120"/>
+        </HBox>
+        <Button text="Recargar" onAction="#onRecargar"/>
+    </HBox>
+    <TableView fx:id="tblReparaciones" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+            <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="240"/>
+            <TableColumn fx:id="colPropietario" text="Propietario / agrupación" prefWidth="200"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="115"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+            <TableColumn fx:id="colValor" text="Valor (CLP)" prefWidth="145"/>
+        </columns>
+        <placeholder><Label text="No hay reparaciones para mostrar."/></placeholder>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Button fx:id="btnAgregar" text="Registrar reparación" onAction="#onAgregar" styleClass="primario"/>
+        <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" styleClass="peligro"/>
+    </HBox>
+    <HBox fx:id="cajaIndicadores" spacing="22" styleClass="indicadores">
+        <Label fx:id="lblCantidad" text="Cantidad: 0"/>
+        <Label fx:id="lblTotal" text="Valor total: $0"/>
+    </HBox>
+    <Label fx:id="lblEstado" text="Iniciando..." wrapText="true" maxWidth="Infinity" styleClass="mensaje"/>
+</VBox>

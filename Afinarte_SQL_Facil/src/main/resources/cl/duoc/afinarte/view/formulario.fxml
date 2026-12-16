@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="cl.duoc.afinarte.controller.FormularioController" spacing="12" prefWidth="650" prefHeight="650" styleClass="pantalla">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+    <Label fx:id="lblTitulo" text="Nueva reparación" styleClass="titulo"/>
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" hbarPolicy="NEVER">
+        <content>
+            <VBox spacing="12">
+                <padding><Insets top="10" right="12" bottom="10" left="10"/></padding>
+                <Label text="Datos generales" styleClass="seccion"/>
+                <GridPane hgap="12" vgap="8">
+                    <columnConstraints><ColumnConstraints minWidth="170"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Código MUS-0000:" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="MUS-0001" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Descripción:" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Fecha de registro:" GridPane.rowIndex="2"/>
+                    <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Estado:" GridPane.rowIndex="3"/>
+                    <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Tipo:" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                </GridPane>
+                <Separator/>
+                <Label text="Propietario o agrupación (datos ficticios)" styleClass="seccion"/>
+                <ComboBox fx:id="cmbPropietario" promptText="Selecciona un propietario registrado" maxWidth="Infinity"/>
+                <CheckBox fx:id="chkNuevoPropietario" text="Registrar un propietario nuevo"/>
+                <GridPane fx:id="panelNuevoPropietario" hgap="12" vgap="8">
+                    <columnConstraints><ColumnConstraints minWidth="170"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Código ficticio:"/>
+                    <TextField fx:id="txtCodigoPropietario" promptText="PROP-003" GridPane.columnIndex="1"/>
+                    <Label text="Nombre:" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNombrePropietario" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+                <Separator/>
+                <Label text="Datos de cuerda" styleClass="seccion"/>
+                <GridPane fx:id="panelCuerda" hgap="12" vgap="8">
+                    <columnConstraints><ColumnConstraints minWidth="170"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Familia:"/>
+                    <ComboBox fx:id="cmbFamilia" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                    <Label text="Piezas reemplazadas (0–5):" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtPiezas" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+                <Label text="Datos de viento" styleClass="seccion"/>
+                <GridPane fx:id="panelViento" hgap="12" vgap="8">
+                    <columnConstraints><ColumnConstraints minWidth="170"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+                    <Label text="Material:"/>
+                    <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                    <Label text="Llaves revisadas (1–24):" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtLlaves" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+            </VBox>
+        </content>
+    </ScrollPane>
+    <Label fx:id="lblError" wrapText="true" maxWidth="Infinity" styleClass="error"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+        <Button text="Guardar" onAction="#onGuardar" defaultButton="true" styleClass="primario"/>
+    </HBox>
+</VBox>
